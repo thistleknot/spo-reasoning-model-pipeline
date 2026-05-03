@@ -1,0 +1,11 @@
+{
+  "lora_r": 32,
+  "lora_alpha": 64,
+  "target_modules": "qkv",
+  "learning_rate": 0.0001015066704592858,
+  "lr_scheduler_type": "linear",
+  "warmup_ratio": 0.009757738947791927,
+  "lora_dropout": 0.14233283058799998,
+  "weight_decay": 0.09656320330745594,
+  "max_grad_norm": 2.482672839914445
+}

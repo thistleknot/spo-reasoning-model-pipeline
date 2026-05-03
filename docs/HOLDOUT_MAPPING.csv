@@ -1,0 +1,12 @@
+quote_index,quote_text,dataset_status,used_for,notes
+1,"By the pricking of my thumbs, Something wicked this way comes.",HOLDOUT,inference_validation,Tested contrastive context injection
+2,"First they ignore you. Then they ridicule you. And then they attack you.",HOLDOUT,inference_validation,Tested contrastive context injection
+3,"Curiouser and curiouser!",HOLDOUT,inference_validation,Tested contrastive context injection
+4,"Remember: the time you feel lonely is the time you most need to be by yourself.",HOLDOUT,inference_validation,Tested contrastive context injection
+5,"If he's not calling you, it's because you are not on his mind.",HOLDOUT,inference_validation,Additional validation sample
+6,"When we're incomplete, we're always searching for somebody to complete us.",HOLDOUT,inference_validation,Additional validation sample
+7,"Don't touch any of my weapons without my permission.",HOLDOUT,inference_validation,Additional validation sample
+8,"Saying 'I notice you're a nerd' is like saying you'd rather be intelligent than stupid.",HOLDOUT,inference_validation,Additional validation sample
+9,"The so-called 'psychotically depressed' person doesn't do so out of hopelessness.",HOLDOUT,inference_validation,Additional validation sample
+10,"I've been through some terrible things in my life, some of which actually happened.",HOLDOUT,inference_validation,Additional validation sample
+1-967,See train_contrastive_clean_967.jsonl,PRODUCTION,training,967 records with contrastive context from upstream source

@@ -1,0 +1,83 @@
+# Contrastive Training Dataset (YAML Format)
+# Total Records: 967
+# Ready for: Model training with negative inference
+
+records:
+
+  - id: record_1
+    input: |
+      “We came to see Jace. Is he alright?""I don't know," Magnus said. "Does he normally just lie on the floor like that without moving?”
+      
+      [Candidate NOT_ENTAILED (for negative inference)]
+      Speaker | is (observed, confidence=1.0) | Speaker came to see Jace
+      Speaker | is (observed, confidence=1.0) | Speaker asked if Jace is alright
+      Speaker | is (inferred, confidence=0.5) | Speaker is concerned for Jace's well-being
+      
+    output: |
+      [ENTAILED]
+      Magnus | is (observed, confidence=1.0) | Magnus observes Jace lying on the floor
+      Magnus | is (observed, confidence=1.0) | Magnus observes Jace is not moving
+      Magnus | is (inferred, confidence=0.5) | Jace's behavior (lying on floor without moving) is unusual
+      Magnus | is (observed, confidence=1.0) | Magnus does not know Jace's current state
+      
+      [NON-ENTAILED]
+      Speaker | is (observed, confidence=1.0) | Speaker came to see Jace
+      Speaker | is (observed, confidence=1.0) | Speaker asked if Jace is alright
+      Speaker | is (inferred, confidence=0.5) | Speaker is concerned for Jace's well-being
+      
+      [CONCLUSION]
+      
+
+  - id: record_2
+    input: |
+      “Maybe our favorite quotations say more about us than about the stories and people we're quoting.”
+      
+      [Candidate NOT_ENTAILED (for negative inference)]
+      favorite_quotations | is (observed, confidence=1.0) | exist
+      stories | is (observed, confidence=1.0) | exist
+      quotations | is (observed, confidence=1.0) | can_refer_to_stories
+      people | is (observed, confidence=1.0) | exist
+      quotations | is (observed, confidence=1.0) | can_refer_to_people
+      
+    output: |
+      [ENTAILED]
+      behavior_quotation_selection | is (inferred, confidence=0.5) | reflects_quoter_characteristics
+      quotation_selection | is (observed, confidence=1.0) | is_a_behavior_of_the_quoter
+      
+      [NON-ENTAILED]
+      favorite_quotations | is (observed, confidence=1.0) | exist
+      stories | is (observed, confidence=1.0) | exist
+      quotations | is (observed, confidence=1.0) | can_refer_to_stories
+      people | is (observed, confidence=1.0) | exist
+      quotations | is (observed, confidence=1.0) | can_refer_to_people
+      
+      [CONCLUSION]
+      
+
+  - id: record_3
+    input: |
+      “People think dreams aren't real just because they aren't made of matter, of particles. Dreams are real. But they are made of viewpoints, of images, of memories and puns and lost hopes.”
+      
+      [Candidate NOT_ENTAILED (for negative inference)]
+      people | is (inferred, confidence=0.5) | believe dreams aren't real because they aren't made of particles
+      matter | is (observed, confidence=1.0) | is composed of particles
+      people | is (observed, confidence=1.0) | think dreams aren't real
+      people | is (inferred, confidence=0.5) | believe dreams aren't real because they aren't made of matter
+      
+    output: |
+      [ENTAILED]
+      dreams | is (observed, confidence=1.0) | are real
+      dreams | is (inferred, confidence=0.5) | are made of images
+      dreams | is (inferred, confidence=0.5) | are made of puns
+      dreams | is (inferred, confidence=0.5) | are made of memories
+      dreams | is (inferred, confidence=0.5) | are made of lost hopes
+      dreams | is (inferred, confidence=0.5) | are made of viewpoints
+      
+      [NON-ENTAILED]
+      people | is (inferred, confidence=0.5) | believe dreams aren't real because they aren't made of particles
+      matter | is (observed, confidence=1.0) | is composed of particles
+      people | is (observed, confidence=1.0) | think dreams aren't real
+      people | is (inferred, confidence=0.5) | believe dreams aren't real because they aren't made of matter
+      
+      [CONCLUSION]
+      

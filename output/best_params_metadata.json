@@ -1,0 +1,8 @@
+{
+  "sampling_policy_tag": "coverage-pool120-boxcox-no-replacement",
+  "study_name": "qlora-coverage-pool120-boxcox-no-replacement-search",
+  "coverage_pool_size": 120,
+  "coverage_rounds": 3,
+  "token_target": 2048,
+  "max_seq_length": 512
+}
