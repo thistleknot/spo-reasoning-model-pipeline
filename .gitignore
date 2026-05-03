@@ -47,6 +47,7 @@ output/checkpoint-*/
 # Data
 data/*.jsonl
 !data/train_contrastive_clean_967.jsonl
+!data/train_preprocessed_structured_967.jsonl
 
 # Important: keep configuration files
 !requirements.txt
