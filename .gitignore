@@ -43,11 +43,15 @@ output/checkpoint-*/
 
 # Logs
 *.log
-*.txt
 
 # Data
 data/*.jsonl
 !data/train_contrastive_clean_967.jsonl
+
+# Important: keep configuration files
+!requirements.txt
+!pyproject.toml
+!DEVELOPMENT.md
 
 # OS
 .DS_Store

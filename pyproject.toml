@@ -1,0 +1,60 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spo-reasoning-model-pipeline"
+version = "0.1.0"
+description = "Semantic Premise Ordering model with contrastive learning for semantic reasoning"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [
+    {name = "Josep Hua", email = "copilot@github.com"}
+]
+requires-python = ">=3.10"
+dependencies = [
+    "transformers>=4.46.0",
+    "peft>=0.11.0",
+    "bitsandbytes>=0.49.0",
+    "torch>=2.0.0",
+    "pydantic>=2.5.0",
+    "optuna>=4.1.0",
+    "datasets>=2.18.0",
+    "accelerate>=1.13.0",
+    "pyyaml>=6.0",
+    "tqdm>=4.66.0",
+    "numpy>=1.24.0"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21.0",
+    "black>=23.0",
+    "ruff>=0.1.0",
+    "mypy>=1.0"
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/spo-reasoning-model-pipeline"
+Repository = "https://github.com/yourusername/spo-reasoning-model-pipeline.git"
+Issues = "https://github.com/yourusername/spo-reasoning-model-pipeline/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+include = '\.pyi?$'
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+select = ["E", "F", "W"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = false

@@ -1,0 +1,11 @@
+transformers==4.46.3
+peft==0.11.1
+bitsandbytes==0.49.2
+torch>=2.0.0
+pydantic==2.5.0
+optuna==4.1.1
+datasets==2.18.0
+accelerate==1.13.0
+pyyaml==6.0
+tqdm==4.66.2
+numpy==1.24.3
