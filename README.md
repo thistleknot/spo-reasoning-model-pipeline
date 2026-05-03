@@ -281,3 +281,68 @@ MIT License. See LICENSE file for details.
 ## Contact
 
 For questions or issues, open a GitHub issue or contact the maintainer.
+
+---
+
+## Data Format Evolution
+
+This project supports both plaintext and hybrid YAML/Markdown formats for training data.
+
+### Plaintext Format (Original)
+```
+[ENTAILED]
+premise | relation | object (confidence: 0.9)
+
+[NON-ENTAILED]
+false_premise | relation | object
+
+[CONCLUSION]
+...
+```
+
+### Hybrid YAML/Markdown Format (Recommended)
+```
+**Entailed Premises:**
+  - premise | relation | object (confidence: 0.9)
+
+**Non-Entailed Premises:**
+  - false_premise | relation | object
+
+**Conclusion:**
+...
+```
+
+**Why hybrid format?**
+- ✅ More readable for humans (Markdown structure)
+- ✅ Better for LLMs (explicit headings, bullet lists)
+- ✅ Token-efficient (2-3 lines per premise)
+- ✅ Explicit N/A for empty sections (avoids hallucinations)
+- ✅ Bidirectional translation available
+
+### Format Translation
+
+Use `src/format_translator.py` to convert between formats:
+
+```python
+from format_translator import plaintext_to_hybrid_yaml, hybrid_yaml_to_plaintext
+
+# Plaintext → Hybrid
+hybrid_record = plaintext_to_hybrid_yaml(input_text, output_text)
+
+# Hybrid → Plaintext
+plaintext_record = hybrid_yaml_to_plaintext(input_text, output_text)
+```
+
+Or use the batch transformation scripts:
+- `src/reformat_contrastive.py` — Transform to plaintext format
+- `src/reformat_contrastive_hybrid.py` — Transform to hybrid format
+
+### Production Datasets
+
+| File | Format | Records | Status |
+|------|--------|---------|--------|
+| `data/train_contrastive_clean_967.jsonl` | Plaintext triplets | 967 | Original |
+| `data/train_contrastive_hybrid_clean_967.jsonl` | Hybrid YAML/Markdown | 967 | **Recommended** ✓ |
+
+Both contain the same 967 records with contrastive NOT_ENTAILED context. Choose based on downstream model preferences.
+
