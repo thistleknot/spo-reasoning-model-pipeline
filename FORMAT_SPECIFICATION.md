@@ -1,81 +1,129 @@
 # Format Specification: Hybrid YAML/Markdown for Semantic Reasoning
 
 **Status**: CANONICAL PRODUCTION STANDARD  
+**Version**: 2.0 (Dual Ordering)  
 **Date**: 2026-05-03  
 **Author**: Josep Hua  
-**Rationale**: Clean, readable, LLM-friendly format that balances human readability with model expectations.
+**Rationale**: Clean, readable, LLM-friendly format that balances human readability with model expectations. Supports two orderings: Generation (logical order) and Training (pedagogical order).
 
 ---
 
 ## Core Specification
 
-### Input Format
+### Data Order: Generation vs Training
+
+The **same data** is presented in two different orders depending on context:
+
+#### Generation Format (LLM Output / Inference)
+**Logical reasoning order**: Conclusion first, then supporting premises
+
+```
+Throughline:
+  When one feels a premonition or intuitive sense, something bad is approaching.
+
+Entailed Premises:
+  - something | is (inferred, confidence=0.75) | wicked
+  - something | is (inferred, confidence=0.8) | coming
+
+Non-Entailed Premises:
+  - thumbs | are (observed, confidence=1.0) | pricking
+```
+
+#### Training Format (Model Input / Training Data)
+**Pedagogical order**: Negative inference first (false premises), then true premises, then conclusion
+
+```
+Non-Entailed Premises:
+  - thumbs | are (observed, confidence=1.0) | pricking
+
+Entailed Premises:
+  - something | is (inferred, confidence=0.75) | wicked
+  - something | is (inferred, confidence=0.8) | coming
+
+Throughline:
+  When one feels a premonition or intuitive sense, something bad is approaching.
+```
+
+### Input Format (What Goes Into the Model)
 
 ```
 "Quote text or statement here"
 
-**Candidate NOT_ENTAILED (for negative inference):**
+Non-Entailed Premises:
   - premise_1 | relation (tag, confidence=X) | object
   - premise_2 | relation (tag, confidence=Y) | object
+
+Entailed Premises:
+  - premise_3 | relation (tag, confidence=Z) | object
+  - premise_4 | relation (tag, confidence=W) | object
+
+Throughline:
+  Text of reasoning or N/A if none
 ```
 
-**Components**:
-- **Quote**: Original text or statement (in quotes)
-- **Candidate NOT_ENTAILED header**: Markdown bold heading
-- **Bullet list**: Indented 2 spaces, hyphen-space format (`  - `)
-- **Triplet format**: `subject | relation (tag, confidence=score) | object`
-  - `tag` = `observed` or `inferred`
-  - `confidence` = float 0.0-1.0
-  - All fields preserved for transparency
+**Why this order?**: Model first sees false premises (negative inference context), then learns true premises, then generates throughline. This teaches the model to distinguish what's false before what's true.
 
-### Output Format
+### Output Format (What the Model Generates)
+
+When asked to generate reasoning, the output order is **Generation Format** (logical order):
 
 ```
-**Entailed Premises:**
+Throughline:
+  Text of conclusion or N/A
+
+Entailed Premises:
   - premise | relation (confidence: X) | object
   - premise | relation (confidence: Y) | object
 
-**Non-Entailed Premises:**
+Non-Entailed Premises:
   - false_premise | relation (confidence: X) | object
-
-**Conclusion:**
-Text of conclusion or N/A if none
 ```
 
 **Components**:
+- **Throughline**: The reasoned conclusion (renamed from "Conclusion")
 - **Entailed Premises**: Markdown heading, bullet list of true premises
 - **Non-Entailed Premises**: Markdown heading, bullet list of false premises
-- **Conclusion**: Markdown heading, reasoning text or explicit N/A
 - **Formatting**: 2-space indent, bullet markers, confidence scores
 
 ---
 
 ## Design Principles
 
-### 1. Markdown Over Brackets
-- ❌ DO NOT use: `[ENTAILED]` / `[NON-ENTAILED]` / `[CONCLUSION]`
-- ✅ DO use: `**Entailed Premises:**` / `**Non-Entailed Premises:**` / `**Conclusion:**`
+### 1. Two Orderings for Different Stages
+- **Generation (LLM Output)**: Throughline → Entailed → Non-Entailed (logical order)
+- **Training (Model Input)**: Non-Entailed → Entailed → Throughline (pedagogical order)
+- **Why**: Matches human reasoning flow in generation, but teaches negative inference during training
+
+### 2. Field Naming
+- `Throughline` (not "Conclusion", not "Syllogism")
+- `Entailed Premises` (not "Entailed Facts", not "True Premises")
+- `Non-Entailed Premises` (not "False Premises", not "Candidate NOT_ENTAILED")
+
+### 3. Markdown Over Brackets
+- ❌ DO NOT use: `[ENTAILED]` / `[NON-ENTAILED]` / `[THROUGHLINE]`
+- ✅ DO use: `Entailed Premises:` / `Non-Entailed Premises:` / `Throughline:`
 - **Why**: Cleaner, more familiar to LLMs, human-readable structure
 
-### 2. Bullet Lists Over Raw Text
+### 4. Bullet Lists Over Raw Text
 - ❌ DO NOT write: `entailed_triplet_1\nentailed_triplet_2\n...`
 - ✅ DO use: `  - triplet_1\n  - triplet_2\n...`
 - **Why**: Explicit structure, token-efficient (2-3 lines per premise), clear boundaries
 
-### 3. Explicit N/A for Empty Sections
-- ❌ DO NOT leave empty: `**Non-Entailed Premises:**\n\n**Conclusion:**`
-- ✅ DO write: `**Non-Entailed Premises:**\nN/A`
+### 5. Explicit N/A for Empty Sections
+- ❌ DO NOT leave empty: `Non-Entailed Premises:\n\nThroughline:`
+- ✅ DO write: `Non-Entailed Premises:\nN/A`
 - **Why**: Prevents hallucinations, keeps things explicit, clear model expectations
 
-### 4. Preserve Confidence Scores
+### 6. Preserve Confidence Scores
 - ❌ DO NOT drop: `premise | relation | object` (loses confidence)
 - ✅ DO keep: `premise | relation (confidence: 0.95) | object`
 - **Why**: Transparency, traceability, signal for model about certainty levels
 
-### 5. Contrastive Context in Input
-- **Candidate NOT_ENTAILED** MUST be in the **input** (not output)
+### 7. Contrastive Learning: Order Matters
+- **Non-Entailed Premises MUST be first in training format** (pedagogical ordering)
 - **Why**: Model learns to distinguish true from false before generating
 - **Effect**: Negative inference capability (reasoning about what's false)
+- **Note**: Generation output can reorder to logical order for human readability
 
 ---
 
@@ -108,62 +156,88 @@ N/A  (exactly this string, no variations like "none" or "N/A" or "n/a")
 
 ## Examples
 
-### Example 1: Full Record
+### Example 1: Training Format (Non-Entailed First)
+
+Training input to model:
+```
+"By the pricking of my thumbs, Something wicked this way comes."
+
+Non-Entailed Premises:
+  - thumbs | are (observed, confidence=1.0) | pricking
+
+Entailed Premises:
+  - something | is (inferred, confidence=0.75) | wicked
+  - something | is (inferred, confidence=0.8) | coming
+
+Throughline:
+  When one feels a premonition or intuitive sense, something bad is approaching.
+```
+
+Expected model output (Generation Format - logical order):
+```
+Throughline:
+  When one feels a premonition or intuitive sense, something bad is approaching.
+
+Entailed Premises:
+  - something | is (inferred, confidence=0.75) | wicked
+  - something | is (inferred, confidence=0.8) | coming
+
+Non-Entailed Premises:
+  - thumbs | are (observed, confidence=1.0) | pricking
+```
+
+### Example 2: Be Yourself (Training Format)
+
+Training input:
 ```
 "Be yourself; everyone else is already taken."
 
-**Candidate NOT_ENTAILED (for negative inference):**
+Non-Entailed Premises:
   - social conformity | is (observed, confidence=1.0) | undesirable
   - everyone else | is (observed, confidence=1.0) | already taken
 
-**Entailed Premises:**
+Entailed Premises:
   - people | are (observed, confidence=1.0) | unique individuals
   - copying others | is (observed, confidence=1.0) | redundant
   - authenticity | is (observed, confidence=1.0) | the only way to be oneself
 
-**Non-Entailed Premises:**
-  - social conformity | is (observed, confidence=1.0) | undesirable
-  - everyone else | is (observed, confidence=1.0) | already taken
-
-**Conclusion:**
-One should embrace their own uniqueness and not attempt to imitate others.
+Throughline:
+  One should embrace their own uniqueness and not attempt to imitate others.
 ```
 
-### Example 2: Empty Non-Entailed Section
+### Example 3: Empty Non-Entailed Section
+
+Training input:
 ```
 "The only way to do great work is to love what you do."
 
-**Candidate NOT_ENTAILED (for negative inference):**
-  - work | is_characterized_by (inferred, confidence=0.5) | difficulty
+Non-Entailed Premises:
+  N/A
 
-**Entailed Premises:**
+Entailed Premises:
   - great_work | is_enabled_by (observed, confidence=1.0) | loving_your_work
   - passion | is_inferred_to_be (inferred, confidence=0.8) | necessary_for_excellence
 
-**Non-Entailed Premises:**
-N/A
-
-**Conclusion:**
-Passion and love are necessary conditions for producing great work.
+Throughline:
+  Passion and love are necessary conditions for producing great work.
 ```
 
-### Example 3: Empty Conclusion
+### Example 4: Empty Throughline
+
+Training input:
 ```
 "Silence is so freaking loud"
 
-**Candidate NOT_ENTAILED (for negative inference):**
-  - Volume | is (observed, confidence=1.0) | is measured in decibels
+Non-Entailed Premises:
+  - Volume | is (observed, confidence=1.0) | measured in decibels
   - Sound | is (observed, confidence=1.0) | is an acoustic wave
 
-**Entailed Premises:**
+Entailed Premises:
   - Loudness | is (inferred, confidence=0.5) | is a perceptual quality
   - Perception | is (inferred, confidence=0.5) | is subjective
 
-**Non-Entailed Premises:**
-  - Volume | is (observed, confidence=1.0) | is measured in decibels
-
-**Conclusion:**
-N/A
+Throughline:
+  N/A
 ```
 
 ---

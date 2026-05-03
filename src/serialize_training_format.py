@@ -29,42 +29,42 @@ def triplets_to_text(triplets: Optional[list[str]]) -> str:
 def serialize_training_record(structured_record: dict) -> dict:
     """Convert structured record to input_text/output_text format for training.
     
+    Training format uses pedagogical ordering:
+    - Non-Entailed Premises FIRST (teaches negative inference)
+    - Entailed Premises second (teaches positive inference)
+    - Throughline last (the conclusion)
+    
     Args:
         structured_record: {quote, candidate_not_entailed, entailed_premises, 
-                           non_entailed_premises, syllogism}
+                           non_entailed_premises, throughline}
     
     Returns:
         {input_text, output_text} for trainer
     """
     quote = structured_record.get("quote", "")
-    candidate = structured_record.get("candidate_not_entailed")
-    entailed = structured_record.get("entailed_premises")
     non_entailed = structured_record.get("non_entailed_premises")
-    syllogism = structured_record.get("syllogism")
+    entailed = structured_record.get("entailed_premises")
+    throughline = structured_record.get("syllogism")  # Use syllogism key for now, renamed to throughline in output
     
-    # INPUT: Quote + candidate NOT_ENTAILED premises
-    # No ** markers, clean format for model
+    # INPUT: Quote + Non-Entailed + Entailed + Throughline
+    # Pedagogical order: false premises first, true premises second, conclusion last
+    # No markdown markers, clean format for model
     input_lines = [
-        f"Quote: {quote}",
-        "",
-        "Candidate NOT_ENTAILED (for negative inference):",
-        triplets_to_text(candidate),
-    ]
-    input_text = "\n".join(input_lines)
-    
-    # OUTPUT: Entailed + Non-Entailed + Syllogism
-    # No ** markers, clean format for model
-    output_lines = [
-        "Entailed Premises:",
-        triplets_to_text(entailed),
+        f'"{quote}"',
         "",
         "Non-Entailed Premises:",
         triplets_to_text(non_entailed),
         "",
-        "Syllogism:",
-        syllogism or "N/A",
+        "Entailed Premises:",
+        triplets_to_text(entailed),
+        "",
+        "Throughline:",
+        throughline or "N/A",
     ]
-    output_text = "\n".join(output_lines)
+    input_text = "\n".join(input_lines)
+    
+    # For training, output is same as input (the model is trained to reproduce this format)
+    output_text = input_text
     
     return {
         "input_text": input_text,
