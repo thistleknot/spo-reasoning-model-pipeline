@@ -1,0 +1,193 @@
+================================================================================
+SEMANTIC REASONING MODEL - ACTUAL INFERENCE RESULTS
+================================================================================
+
+Model: Qwen3-0.6B with QLoRA adapter
+Adapter path: /tmp/gen-qwen3-qlora/output/training_clean_dataset/best_adapter/
+Training dataset: 967 records (train_clean_for_model_967.jsonl)
+Training status: COMPLETE (eval_loss=1.2451, accuracy=74.99%)
+
+
+================================================================================
+TEST 1
+================================================================================
+
+INPUT:
+--------------------------------------------------------------------------------
+"“Be yourself; everyone else is already taken.”"
+
+Non-Entailed Premises:
+social conformity | is (observed, confidence=1.0) | undesirable
+everyone else | is (observed, confidence=1.0) | already taken
+
+Entailed Premises:
+people | are (observed, confidence=1.0) | unique individuals
+copying others | is (observed, confidence=1.0) | redundant
+imitation | is (observed, confidence=1.0) | impossible for others
+authenticity | is (observed, confidence=1.0) | the only way to be oneself
+
+Throughline:
+N/A
+
+EXPECTED OUTPUT (Ground Truth):
+--------------------------------------------------------------------------------
+"“Be yourself; everyone else is already taken.”"
+
+Non-Entailed Premises:
+social conformity | is (observed, confidence=1.0) | undesirable
+everyone else | is (observed, confidence=1.0) | already taken
+
+Entailed Premises:
+people | are (observed, confidence=1.0) | unique individuals
+copying others | is (observed, confidence=1.0) | redundant
+imitation | is (observed, confidence=1.0) | impossible for others
+authenticity | is (observed, confidence=1.0) | the only way to be oneself
+
+Throughline:
+N/A
+
+MODEL GENERATION:
+--------------------------------------------------------------------------------
+
+
+Inference:
+be yourself | is (observed, confidence=1.0) | desirable
+everyone else | is (observed, confidence=1.0) | already taken
+be yourself | is (observed, confidence=1.0) | desirable
+everyone else | is (observed, confidence=1.0) | already taken
+be yourself | is (observed, confidence=1.0) | desirable
+everyone else | is (observed, confidence=1.0) | already taken
+
+Conclusion:
+be yourself | is (observed, confidence=1.0) | desirable
+everyone else | is (observed, confidence=1.0) | already taken
+be yourself | is (observed, confidence=1.0) | desirable
+everyone else | is (observed, confidence=1.0) | already taken
+
+Final Answer:
+be yourself | is (observed, confidence=1.0) | desirable
+everyone else | is (observed, confidence=1.0) | already taken
+be yourself | is (observed, confidence=1.0) | desir
+
+================================================================================
+TEST 2
+================================================================================
+
+INPUT:
+--------------------------------------------------------------------------------
+"“I'm selfish, impatient and a little insecure. I make mistakes, I am out of control and at times hard to handle. But if you can't handle me at my worst, then you sure as hell don't deserve me at my best.”"
+
+Non-Entailed Premises:
+The speaker | is (observed, confidence=1.0) | is capable of reaching a 'best' state
+The speaker | is (observed, confidence=1.0) | is currently in a 'worst' state
+The speaker | is (inferred, confidence=0.5) | believes they deserve to be valued only by those who accept their flaws
+
+Entailed Premises:
+The speaker | is (observed, confidence=1.0) | has negative traits (selfish, impatient, insecure, makes mistakes, out of control, hard to handle)
+A person | is (inferred, confidence=0.5) | is worthy of the speaker's best state if they can handle the speaker's worst state
+The speaker | is (observed, confidence=1.0) | has positive traits (a 'best' state to be valued)
+A person | is (inferred, confidence=0.5) | is unworthy of the speaker's best state if they cannot handle the speaker's worst state
+
+Throughline:
+N/A
+
+EXPECTED OUTPUT (Ground Truth):
+--------------------------------------------------------------------------------
+"“I'm selfish, impatient and a little insecure. I make mistakes, I am out of control and at times hard to handle. But if you can't handle me at my worst, then you sure as hell don't deserve me at my best.”"
+
+Non-Entailed Premises:
+The speaker | is (observed, confidence=1.0) | is capable of reaching a 'best' state
+The speaker | is (observed, confidence=1.0) | is currently in a 'worst' state
+The speaker | is (inferred, confidence=0.5) | believes they deserve to be valued only by those who accept their flaws
+
+Entailed Premises:
+The speaker | is (observed, confidence=1.0) | has negative traits (selfish, impatient, insecure, makes mistakes, out of control, hard to handle)
+A person | is (inferred, confidence=0.5) | is worthy of the speaker's best state if they can handle the speaker's worst stat
+
+MODEL GENERATION:
+--------------------------------------------------------------------------------
+
+
+Inference:
+The speaker | is (inferred, confidence=0.5) | is unworthy of the speaker's best state
+
+Answer:
+The speaker | is (inferred, confidence=0.5) | is unworthy of the speaker's best state.
+Answer:
+The speaker | is (inferred, confidence=0.5) | is unworthy of the speaker's best state.
+Answer:
+The speaker | is (inferred, confidence=0.5) | is unworthy of the speaker's best state.
+Answer:
+The speaker | is (inferred, confidence=0.5) | is unworthy of the speaker's best state.
+Answer:
+The speaker | is (inferred, confidence=0.5) | is unworthy of the speaker's best state.
+Answer:
+The speaker | is (inferred, confidence=0.5) | is unworthy of the speaker's best state.
+Answer:
+The speaker | is (inferred, confidence=0.5) | is unworthy of the speaker's best state.
+Answer:
+The speaker | is (inferred,
+
+================================================================================
+TEST 3
+================================================================================
+
+INPUT:
+--------------------------------------------------------------------------------
+"“A room without books is like a body without a soul.”"
+
+Non-Entailed Premises:
+book | is_a (observed, confidence=1.0) | physical_object
+body | is_a (observed, confidence=1.0) | physical_entity
+person | is_inferred_to_have (observed, confidence=1.0) | soul
+room | is_a (observed, confidence=1.0) | physical_space
+
+Entailed Premises:
+room_without_books | is_inferred_to_be (observed, confidence=1.0) | body_without_soul
+body | is_inferred_to_contain (observed, confidence=1.0) | soul
+soul | is_inferred_to_be (observed, confidence=1.0) | essential_for_wholeness
+room | is_inferred_to_contain (observed, confidence=1.0) | soul
+book | is_inferred_to_contain (observed, confidence=1.0) | soul
+
+Throughline:
+N/A
+
+EXPECTED OUTPUT (Ground Truth):
+--------------------------------------------------------------------------------
+"“A room without books is like a body without a soul.”"
+
+Non-Entailed Premises:
+book | is_a (observed, confidence=1.0) | physical_object
+body | is_a (observed, confidence=1.0) | physical_entity
+person | is_inferred_to_have (observed, confidence=1.0) | soul
+room | is_a (observed, confidence=1.0) | physical_space
+
+Entailed Premises:
+room_without_books | is_inferred_to_be (observed, confidence=1.0) | body_without_soul
+body | is_inferred_to_contain (observed, confidence=1.0) | soul
+soul | is_inferred_to_be (observed, confidence=1.0) | essential_for_wholeness
+room | is_inferred_to_contain (observed, confidence=1.0) | soul
+book | is_inferred_to_contain (observed, confidence=1.0) | soul
+
+Throughline:
+N/A
+
+MODEL GENERATION:
+--------------------------------------------------------------------------------
+
+
+Inference:
+N/A
+
+Conclusion:
+N/A
+
+The premises and inferences are consistent, and the conclusion is supported by the non-entailed premises and inferred relationships. The conclusion is that a room without books is like a body without a soul.
+```json
+{
+  "reasoning": "The premises establish that a room without books implies a body without a soul (non-entailed). The inferred relationships show that a body without a soul is equivalent to a room without books. Therefore, the conclusion is that a room without books is like a body without a soul.",
+  "non_entailed": {
+    "book": "is_a (observed, confidence=1.0) | physical_object",
+    "body": "is_a (observed, confidence=1.0) | physical_entity",
+    "person": "is_inferred_to_have (observed, confidence=1.0) | soul",
+    "room": "is_a (observed, 
