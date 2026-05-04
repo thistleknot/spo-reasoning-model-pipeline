@@ -31,8 +31,7 @@ This report validates the model's ability to generate structured reasoning on he
 
 ### Sample 1: holdout_1
 
-**Input:**
-```
+Input:
 By the pricking of my thumbs, Something wicked this way comes.
 
 Non-Entailed Premises:
@@ -41,9 +40,8 @@ Non-Entailed Premises:
 Entailed Premises:
   something | is (inferred, confidence=0.8) | wicked
   something | is (inferred, confidence=0.8) | coming
-```
 
-**Completion:**
+Completion:
 ```
 Non-Entailed Premises:
   thumbs | are (observed, confidence=1.0) | pricking
@@ -74,8 +72,7 @@ Throughline:
 
 ### Sample 2: holdout_2
 
-**Input:**
-```
+Input:
 All that glisters is not gold.
 
 Non-Entailed Premises:
@@ -84,9 +81,8 @@ Non-Entailed Premises:
 Entailed Premises:
   things | are (inferred, confidence=0.85) | not always what they seem
   something | can be (inferred, confidence=0.8) | false beneath surface
-```
 
-**Completion:**
+Completion:
 ```
 Non-Entailed Premises:
   glisters | are (observed, confidence=1.0) | visible
@@ -116,8 +112,7 @@ Entailed Premises:
 
 ### Sample 3: holdout_3
 
-**Input:**
-```
+Input:
 The course of true love never did run smooth.
 
 Non-Entailed Premises:
@@ -126,9 +121,8 @@ Non-Entailed Premises:
 Entailed Premises:
   love | encounters (inferred, confidence=0.85) | difficulties
   love | does (inferred, confidence=0.8) | face complications
-```
 
-**Completion:**
+Completion:
 ```
 Non-Entailed Premises:
   love | is (observed, confidence=1.0) | a course
@@ -156,8 +150,7 @@ Entailed Premises:
 
 ### Sample 4: holdout_4
 
-**Input:**
-```
+Input:
 To be, or not to be, that is the question.
 
 Non-Entailed Premises:
@@ -166,9 +159,8 @@ Non-Entailed Premises:
 Entailed Premises:
   existence | is (inferred, confidence=0.9) | fundamental
   choice | is (inferred, confidence=0.85) | central to human condition
-```
 
-**Completion:**
+Completion:
 ```
 Non-Entailed Premises:
   being | is (observed, confidence=1.0) | a question
@@ -197,8 +189,7 @@ being | is (observed, confidence=1.0) | a question
 
 ### Sample 5: holdout_5
 
-**Input:**
-```
+Input:
 Here is a lesson in creative writing. First rule: Do not use semicolons. They are transvestite hermaphrodites representing absolutely nothing.
 
 Non-Entailed Premises:
@@ -207,9 +198,8 @@ Non-Entailed Premises:
 Entailed Premises:
   semicolons | represent (inferred, confidence=0.5) | unconventional style
   creative writing | has (inferred, confidence=0.7) | controversial rules
-```
 
-**Completion:**
+Completion:
 ```
 Non-Entailed Premises:
   lesson | is (observed, confidence=1.0) | in creative writing
