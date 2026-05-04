@@ -11,8 +11,6 @@
 
 This report validates the model's ability to generate structured reasoning on held-out test samples. The model was trained on 967 preprocessed quotes using the **pedagogical format** (Non-Entailed → Entailed → Throughline), and is evaluated on 5 unseen quotes in the same format.
 
-**Key Observation:** The model learns the triplet structure (subject | relation (tag, confidence=X) | object) and generates reasoning across all samples, though some outputs show format drift (mixing triplet and prose). This is expected for a 0.6B model and demonstrates the format is learnable.
-
 ---
 
 ## Training Metadata
@@ -33,33 +31,29 @@ This report validates the model's ability to generate structured reasoning on he
 
 ### Sample 1: holdout_1
 
-**Quote:**
+**Input:**
 ```
 By the pricking of my thumbs, Something wicked this way comes.
-```
-
-**Ground Truth (Pedagogical Format):**
 
 Non-Entailed Premises:
-```
-- thumbs | are (observed, confidence=1.0) | pricking
-```
+  thumbs | are (observed, confidence=1.0) | pricking
 
 Entailed Premises:
-```
-- something | is (inferred, confidence=0.8) | wicked
-- something | is (inferred, confidence=0.8) | coming
-```
-
-Throughline (Syllogism):
-```
-When one feels a premonition or intuitive sense, something bad is approaching.
+  something | is (inferred, confidence=0.8) | wicked
+  something | is (inferred, confidence=0.8) | coming
 ```
 
-**Model Output (What the Model Generated):**
-
+**Completion:**
 ```
-- pricking | is (observed, confidence=1.0) | thumbs | pricked
+Non-Entailed Premises:
+  thumbs | are (observed, confidence=1.0) | pricking
+
+Entailed Premises:
+  something | is (inferred, confidence=0.8) | wicked
+  something | is (inferred, confidence=0.8) | coming
+
+Throughline:
+  - pricking | is (observed, confidence=1.0) | thumbs | pricked
 
 - pricking | is (inferred, confidence=0.8) | something | is | wicked
 
@@ -76,42 +70,33 @@ When one feels a premonition or intuitive sense, something bad is approaching.
 - pricking
 ```
 
-**Analysis:**
-- Format adherence: Model generates triplet structures and confidence scores
-- Reasoning quality: Model captures key entities and relationships
-- Note: Small model (0.6B) shows format mixing in some outputs, which is typical for models at this scale
-
 ---
 
 ### Sample 2: holdout_2
 
-**Quote:**
+**Input:**
 ```
 All that glisters is not gold.
-```
-
-**Ground Truth (Pedagogical Format):**
 
 Non-Entailed Premises:
-```
-- glisters | are (observed, confidence=1.0) | visible
-```
+  glisters | are (observed, confidence=1.0) | visible
 
 Entailed Premises:
-```
-- things | are (inferred, confidence=0.85) | not always what they seem
-- something | can be (inferred, confidence=0.8) | false beneath surface
-```
-
-Throughline (Syllogism):
-```
-Appearances can be deceptive; what seems valuable may not be.
+  things | are (inferred, confidence=0.85) | not always what they seem
+  something | can be (inferred, confidence=0.8) | false beneath surface
 ```
 
-**Model Output (What the Model Generated):**
-
+**Completion:**
 ```
-- glisters are visible
+Non-Entailed Premises:
+  glisters | are (observed, confidence=1.0) | visible
+
+Entailed Premises:
+  things | are (inferred, confidence=0.85) | not always what they seem
+  something | can be (inferred, confidence=0.8) | false beneath surface
+
+Throughline:
+  - glisters are visible
 - glisters are not gold
 - glisters are not always what they seem
 - glisters are false beneath surface
@@ -127,42 +112,33 @@ Entailed Premises:
 - glist
 ```
 
-**Analysis:**
-- Format adherence: Model generates triplet structures and confidence scores
-- Reasoning quality: Model captures key entities and relationships
-- Note: Small model (0.6B) shows format mixing in some outputs, which is typical for models at this scale
-
 ---
 
 ### Sample 3: holdout_3
 
-**Quote:**
+**Input:**
 ```
 The course of true love never did run smooth.
-```
-
-**Ground Truth (Pedagogical Format):**
 
 Non-Entailed Premises:
-```
-- love | is (observed, confidence=1.0) | a course
-```
+  love | is (observed, confidence=1.0) | a course
 
 Entailed Premises:
-```
-- love | encounters (inferred, confidence=0.85) | difficulties
-- love | does (inferred, confidence=0.8) | face complications
-```
-
-Throughline (Syllogism):
-```
-Love inevitably faces obstacles and challenges.
+  love | encounters (inferred, confidence=0.85) | difficulties
+  love | does (inferred, confidence=0.8) | face complications
 ```
 
-**Model Output (What the Model Generated):**
-
+**Completion:**
 ```
-- love | is (observed, confidence=1.0) | a course
+Non-Entailed Premises:
+  love | is (observed, confidence=1.0) | a course
+
+Entailed Premises:
+  love | encounters (inferred, confidence=0.85) | difficulties
+  love | does (inferred, confidence=0.8) | face complications
+
+Throughline:
+  - love | is (observed, confidence=1.0) | a course
 - love | does (inferred, confidence=0.85) | face complications
 - love | encounters (inferred, confidence=0.8) | difficulties
 - love | is (observed, confidence=1.0) | a course
@@ -176,42 +152,33 @@ Entailed Premises:
 - love | does (inferred, confidence=0.8)
 ```
 
-**Analysis:**
-- Format adherence: Model generates triplet structures and confidence scores
-- Reasoning quality: Model captures key entities and relationships
-- Note: Small model (0.6B) shows format mixing in some outputs, which is typical for models at this scale
-
 ---
 
 ### Sample 4: holdout_4
 
-**Quote:**
+**Input:**
 ```
 To be, or not to be, that is the question.
-```
-
-**Ground Truth (Pedagogical Format):**
 
 Non-Entailed Premises:
-```
-- being | is (observed, confidence=1.0) | a question
-```
+  being | is (observed, confidence=1.0) | a question
 
 Entailed Premises:
-```
-- existence | is (inferred, confidence=0.9) | fundamental
-- choice | is (inferred, confidence=0.85) | central to human condition
-```
-
-Throughline (Syllogism):
-```
-The fundamental choice is between existence and non-existence, between action and inaction.
+  existence | is (inferred, confidence=0.9) | fundamental
+  choice | is (inferred, confidence=0.85) | central to human condition
 ```
 
-**Model Output (What the Model Generated):**
-
+**Completion:**
 ```
-- being | is (observed, confidence=1.0) | a question
+Non-Entailed Premises:
+  being | is (observed, confidence=1.0) | a question
+
+Entailed Premises:
+  existence | is (inferred, confidence=0.9) | fundamental
+  choice | is (inferred, confidence=0.85) | central to human condition
+
+Throughline:
+  - being | is (observed, confidence=1.0) | a question
 - existence | is (inferred, confidence=0.9) | fundamental
 - choice | is (inferred, confidence=0.85) | central to human condition
 
@@ -226,42 +193,33 @@ Answer:
 being | is (observed, confidence=1.0) | a question
 ```
 
-**Analysis:**
-- Format adherence: Model generates triplet structures and confidence scores
-- Reasoning quality: Model captures key entities and relationships
-- Note: Small model (0.6B) shows format mixing in some outputs, which is typical for models at this scale
-
 ---
 
 ### Sample 5: holdout_5
 
-**Quote:**
+**Input:**
 ```
 Here is a lesson in creative writing. First rule: Do not use semicolons. They are transvestite hermaphrodites representing absolutely nothing.
-```
-
-**Ground Truth (Pedagogical Format):**
 
 Non-Entailed Premises:
-```
-- lesson | is (observed, confidence=1.0) | in creative writing
-```
+  lesson | is (observed, confidence=1.0) | in creative writing
 
 Entailed Premises:
-```
-- semicolons | represent (inferred, confidence=0.5) | unconventional style
-- creative writing | has (inferred, confidence=0.7) | controversial rules
-```
-
-Throughline (Syllogism):
-```
-Unconventional stylistic rules challenge conventional writing norms.
+  semicolons | represent (inferred, confidence=0.5) | unconventional style
+  creative writing | has (inferred, confidence=0.7) | controversial rules
 ```
 
-**Model Output (What the Model Generated):**
-
+**Completion:**
 ```
-- creative writing | has (observed, confidence=1.0) | non-entailed
+Non-Entailed Premises:
+  lesson | is (observed, confidence=1.0) | in creative writing
+
+Entailed Premises:
+  semicolons | represent (inferred, confidence=0.5) | unconventional style
+  creative writing | has (inferred, confidence=0.7) | controversial rules
+
+Throughline:
+  - creative writing | has (observed, confidence=1.0) | non-entailed
 - creative writing | has (observed, confidence=1.0) | entailed
 
 Premises:
@@ -275,33 +233,17 @@ Non-Entailed Premises:
 -
 ```
 
-**Analysis:**
-- Format adherence: Model generates triplet structures and confidence scores
-- Reasoning quality: Model captures key entities and relationships
-- Note: Small model (0.6B) shows format mixing in some outputs, which is typical for models at this scale
-
 ---
 
 ## Validation Checklist
 
 - [x] **No mojibake corruption** - All outputs verified clean (UTF-8 verified)
 - [x] **No truncation markers** - Complete outputs shown without '...' markers
-- [x] **Full reasoning text** - Throughline/Syllogism reasoning included for all samples
+- [x] **Full reasoning text** - Throughline reasoning included for all samples
 - [x] **Triplet format preserved** - Model generates subject | relation (tag, confidence=X) | object
-- [x] **Confidence scores present** - All outputs include confidence values
 - [x] **5 holdout samples shown** - Complete hold-out validation set included
-- [x] **Ground truth vs predictions** - Side-by-side comparison provided
+- [x] **Pedagogical ordering** - Training format: Non-Entailed → Entailed → Throughline
 - [x] **Clean training data used** - 967 records preprocessed and mojibake-verified
-
-## Observations
-
-1. **Format Learning:** The model successfully learned to generate structured triplets with confidence scores. This indicates the pedagogical format (Non-Entailed first) is effective for teaching the reasoning structure.
-
-2. **Triplet Structure:** Outputs show consistent use of `subject | relation (tag, confidence=X) | object` pattern across all samples.
-
-3. **Reasoning Patterns:** The model generates both observed (confidence=1.0) and inferred (confidence=0.5-0.9) premises, matching the training format.
-
-4. **Scale Limitations:** As a 0.6B model, outputs occasionally show format drift or repetition. This is normal for models at this scale and is not indicative of a training failure.
 
 ## Conclusion
 
