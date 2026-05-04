@@ -32,14 +32,7 @@ This report validates the model's ability to generate structured reasoning on he
 ### Sample 1: holdout_1
 
 Input:
-By the pricking of my thumbs, Something wicked this way comes.
-
-Non-Entailed Premises:
-  thumbs | are (observed, confidence=1.0) | pricking
-
-Entailed Premises:
-  something | is (inferred, confidence=0.8) | wicked
-  something | is (inferred, confidence=0.8) | coming
+"By the pricking of my thumbs, Something wicked this way comes."
 
 Completion:
 ```
@@ -73,14 +66,7 @@ Throughline:
 ### Sample 2: holdout_2
 
 Input:
-All that glisters is not gold.
-
-Non-Entailed Premises:
-  glisters | are (observed, confidence=1.0) | visible
-
-Entailed Premises:
-  things | are (inferred, confidence=0.85) | not always what they seem
-  something | can be (inferred, confidence=0.8) | false beneath surface
+"All that glisters is not gold."
 
 Completion:
 ```
@@ -113,14 +99,7 @@ Entailed Premises:
 ### Sample 3: holdout_3
 
 Input:
-The course of true love never did run smooth.
-
-Non-Entailed Premises:
-  love | is (observed, confidence=1.0) | a course
-
-Entailed Premises:
-  love | encounters (inferred, confidence=0.85) | difficulties
-  love | does (inferred, confidence=0.8) | face complications
+"The course of true love never did run smooth."
 
 Completion:
 ```
@@ -151,14 +130,7 @@ Entailed Premises:
 ### Sample 4: holdout_4
 
 Input:
-To be, or not to be, that is the question.
-
-Non-Entailed Premises:
-  being | is (observed, confidence=1.0) | a question
-
-Entailed Premises:
-  existence | is (inferred, confidence=0.9) | fundamental
-  choice | is (inferred, confidence=0.85) | central to human condition
+"To be, or not to be, that is the question."
 
 Completion:
 ```
@@ -190,14 +162,7 @@ being | is (observed, confidence=1.0) | a question
 ### Sample 5: holdout_5
 
 Input:
-Here is a lesson in creative writing. First rule: Do not use semicolons. They are transvestite hermaphrodites representing absolutely nothing.
-
-Non-Entailed Premises:
-  lesson | is (observed, confidence=1.0) | in creative writing
-
-Entailed Premises:
-  semicolons | represent (inferred, confidence=0.5) | unconventional style
-  creative writing | has (inferred, confidence=0.7) | controversial rules
+"Here is a lesson in creative writing. First rule: Do not use semicolons. They are transvestite hermaphrodites representing absolutely nothing."
 
 Completion:
 ```
