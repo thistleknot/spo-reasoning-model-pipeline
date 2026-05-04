@@ -1,0 +1,77 @@
+[
+  {
+    "id": "holdout_1",
+    "quote": "By the pricking of my thumbs, Something wicked this way comes.",
+    "ground_truth": {
+      "throughline": "When one feels a premonition or intuitive sense, something bad is approaching.",
+      "entailed": [
+        "something | is (inferred, confidence=0.8) | wicked",
+        "something | is (inferred, confidence=0.8) | coming"
+      ],
+      "non_entailed": [
+        "thumbs | are (observed, confidence=1.0) | pricking"
+      ]
+    },
+    "model_output": "- pricking | is (observed, confidence=1.0) | thumbs | pricked\n\n- pricking | is (inferred, confidence=0.8) | something | is | wicked\n\n- pricking | is (inferred, confidence=0.8) | something | is | coming\n\n- pricking | is (inferred, confidence=0.8) | pricked\n\n- pricking | is (inferred, confidence=0.8) | something | is | wicked\n\n- pricking | is (inferred, confidence=0.8) | something | is | coming\n\n- pricking | is (inferred, confidence=0.8) | pricked\n\n- pricking"
+  },
+  {
+    "id": "holdout_2",
+    "quote": "All that glisters is not gold.",
+    "ground_truth": {
+      "throughline": "Appearances can be deceptive; what seems valuable may not be.",
+      "entailed": [
+        "things | are (inferred, confidence=0.85) | not always what they seem",
+        "something | can be (inferred, confidence=0.8) | false beneath surface"
+      ],
+      "non_entailed": [
+        "glisters | are (observed, confidence=1.0) | visible"
+      ]
+    },
+    "model_output": "- glisters are visible\n- glisters are not gold\n- glisters are not always what they seem\n- glisters are false beneath surface\n\nPremises:\n- glisters | are (observed, confidence=1.0) | visible\n- things | are (inferred, confidence=0.85) | not always what they seem\n- something | can be (inferred, confidence=0.8) | false beneath surface\n- glisters | are (observed, confidence=1.0) | not gold\n\nEntailed Premises:\n- glisters | are (inferred, confidence=0.8) | not always what they seem\n- glist"
+  },
+  {
+    "id": "holdout_3",
+    "quote": "The course of true love never did run smooth.",
+    "ground_truth": {
+      "throughline": "Love inevitably faces obstacles and challenges.",
+      "entailed": [
+        "love | encounters (inferred, confidence=0.85) | difficulties",
+        "love | does (inferred, confidence=0.8) | face complications"
+      ],
+      "non_entailed": [
+        "love | is (observed, confidence=1.0) | a course"
+      ]
+    },
+    "model_output": "- love | is (observed, confidence=1.0) | a course\n- love | does (inferred, confidence=0.85) | face complications\n- love | encounters (inferred, confidence=0.8) | difficulties\n- love | is (observed, confidence=1.0) | a course\n\nInferred Premises:\n- love | is (observed, confidence=1.0) | a course\n- love | encounters (inferred, confidence=0.85) | difficulties\n- love | does (inferred, confidence=0.8) | face complications\n\nEntailed Premises:\n- love | does (inferred, confidence=0.8)"
+  },
+  {
+    "id": "holdout_4",
+    "quote": "To be, or not to be, that is the question.",
+    "ground_truth": {
+      "throughline": "The fundamental choice is between existence and non-existence, between action and inaction.",
+      "entailed": [
+        "existence | is (inferred, confidence=0.9) | fundamental",
+        "choice | is (inferred, confidence=0.85) | central to human condition"
+      ],
+      "non_entailed": [
+        "being | is (observed, confidence=1.0) | a question"
+      ]
+    },
+    "model_output": "- being | is (observed, confidence=1.0) | a question\n- existence | is (inferred, confidence=0.9) | fundamental\n- choice | is (inferred, confidence=0.85) | central to human condition\n\nConclusion:\n- being | is (observed, confidence=1.0) | a question\n- existence | is (inferred, confidence=0.9) | fundamental\n- choice | is (inferred, confidence=0.85) | central to human condition\n\n(If the conclusion is not reached, then you should state that it is not reached.)\n\nAnswer:\nbeing | is (observed, confidence=1.0) | a question"
+  },
+  {
+    "id": "holdout_5",
+    "quote": "Here is a lesson in creative writing. First rule: Do not use semicolons. They are transvestite hermaphrodites representing absolutely nothing.",
+    "ground_truth": {
+      "throughline": "Unconventional stylistic rules challenge conventional writing norms.",
+      "entailed": [
+        "semicolons | represent (inferred, confidence=0.5) | unconventional style",
+        "creative writing | has (inferred, confidence=0.7) | controversial rules"
+      ],
+      "non_entailed": [
+        "lesson | is (observed, confidence=1.0) | in creative writing"
+      ]
+    },
+    "model_output": "- creative writing | has (observed, confidence=1.0) | non-entailed\n- creative writing | has (observed, confidence=1.0) | entailed\n\nPremises:\n- semicolons | represent (inferred, confidence=0.5) | unconventional style\n- creative writing | has (observed, confidence=1.0) | non-entailed\n- creative writing | has (observed, confidence=1.0) | entailed\n\nNon-Entailed Premises:\n- lesson | is (observed, confidence=1.0) | in creative writing\n- semicolons | represent (inferred, confidence=0.5) | unconventional style\n-"
+  }
+]
