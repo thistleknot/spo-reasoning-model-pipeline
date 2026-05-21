@@ -80,8 +80,8 @@ spo-reasoning-model-pipeline/
 **Record Structure**:
 ```json
 {
-  "input_text": "\"Quote here...\"\n\n[Candidate NOT_ENTAILED (for negative inference)]\npremise_1 | relation | object (confidence: 0.X)\npremise_2 | relation | object (confidence: 0.Y)",
-  "output_text": "[ENTAILED]\npremise | relation | object (confidence: 0.X)\n\n[NON-ENTAILED]\nfalse_premise | relation | object\n\n[CONCLUSION]\nReasoning text here"
+  "input_text": "\"Quote here...\"\n\n[Candidate NOT_ENTAILED (for negative inference)]\npremise_1 | relation | object\npremise_2 | relation | object",
+  "output_text": "[ENTAILED]\npremise | relation | object\n\n[NON-ENTAILED]\nfalse_premise | relation | object\n\n[CONCLUSION]\nReasoning text here"
 }
 ```
 
@@ -145,6 +145,20 @@ Unused: 1,034 records (no non_entailed context available)
 **All holdouts verified to receive [Candidate NOT_ENTAILED] context during inference** ✓
 
 See `docs/HOLDOUT_VALIDATION_REPORT.md` for full details including original ↔ inferred comparisons.
+
+### What this holdout validation does and does not show
+
+- **What it shows**: the inference path successfully injects the contrastive
+  `[Candidate NOT_ENTAILED]` context for unseen quotes, and the trained model
+  responds to that prompt shape.
+- **What it does not show**: a strong held-out semantic reasoning score against
+  task ground truth. The 10-quote holdout in this repo was used primarily as a
+  format/plumbing validation surface, not as a benchmark with authoritative
+  reference answers for reasoning quality.
+- **Implication**: the most trustworthy numeric results in this repo today are
+  still the training-side metrics (`eval_loss`, token accuracy, entropy). The
+  holdout examples are useful qualitative evidence, but they should not be read
+  as a rigorous correctness benchmark.
 
 ---
 
@@ -210,7 +224,7 @@ This teaches **negative inference** — a critical reasoning capability beyond p
 **Output** (plaintext with contrastive context):
 ```json
 {
-  "input_text": "Quote here\n\n[Candidate NOT_ENTAILED]\nfalse_premise_1 | relation | object (confidence: X)\nfalse_premise_2 | relation | object (confidence: Y)",
+  "input_text": "Quote here\n\n[Candidate NOT_ENTAILED]\nfalse_premise_1 | relation | object\nfalse_premise_2 | relation | object",
   "output_text": "[ENTAILED]\ntrue_premise | relation | object\n\n[NON-ENTAILED]\nfalse_premise | relation | object\n\n[CONCLUSION]\n..."
 }
 ```
@@ -231,14 +245,17 @@ This teaches **negative inference** — a critical reasoning capability beyond p
 - ⚠️ **Output Format**: Model generates JSON instead of triplet plaintext (model/pretraining issue, not contrastive feature)
 - ⚠️ **Data Scale**: 120-record coverage pool is minimal; recommend 500+ for production
 - ⚠️ **Single Epoch**: Model trained for 1 epoch; recommend 3-5 epochs with patience-based early stopping
+- ⚠️ **Benchmark Strength**: Current holdout validation proves contrastive injection and output behavior, but not semantic correctness against authoritative ground truth for the task
+- ⚠️ **Reward Design**: Current SPO/RL path uses a heuristic format-oriented reward; it is useful for structure shaping, but it is not yet a robust semantic judge of answer quality
 
 ### Next Steps
 
 1. **Full Dataset Training**: Scale from 120 to 967 records (all with contrastive context)
 2. **Extended Epochs**: Train 3-5 epochs with eval-based patience
 3. **Output Format Fix**: Implement constraint decoder or SPO/RL refinement for triplet format
-4. **Evaluation Suite**: Build comprehensive benchmark on semantic reasoning tasks
-5. **Transfer Learning**: Fine-tune on downstream reasoning tasks (NLI, entailment, etc.)
+4. **Ground-Truth Evaluation Suite**: Build a held-out benchmark with authoritative reference answers and score generated outputs against those references, not just format compliance
+5. **Preference Refinement**: Add pairwise chosen/rejected or judge-scored follow-up alignment so the model learns to prefer the correct structured answer over malformed or semantically weak outputs
+6. **Transfer Learning**: Fine-tune on downstream reasoning tasks (NLI, entailment, etc.)
 
 ---
 
@@ -291,7 +308,7 @@ This project supports both plaintext and hybrid YAML/Markdown formats for traini
 ### Plaintext Format (Original)
 ```
 [ENTAILED]
-premise | relation | object (confidence: 0.9)
+premise | relation | object
 
 [NON-ENTAILED]
 false_premise | relation | object
@@ -303,7 +320,7 @@ false_premise | relation | object
 ### Hybrid YAML/Markdown Format (Recommended)
 ```
 **Entailed Premises:**
-  - premise | relation | object (confidence: 0.9)
+  - premise | relation | object
 
 **Non-Entailed Premises:**
   - false_premise | relation | object
@@ -345,4 +362,3 @@ Or use the batch transformation scripts:
 | `data/train_contrastive_hybrid_clean_967.jsonl` | Hybrid YAML/Markdown | 967 | **Recommended** ✓ |
 
 Both contain the same 967 records with contrastive NOT_ENTAILED context. Choose based on downstream model preferences.
-
